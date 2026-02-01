@@ -1,14 +1,11 @@
-import { useState } from "react";
+import React, { useState } from 'react';
 
 function App() {
-  const [noPosition, setNoPosition] = useState({ x: 0, y: 0 });
+  const [yesScale, setYesScale] = useState(1);
   const [accepted, setAccepted] = useState(false);
 
-  function moveNoButton() {
-    const x = Math.random() * 300 - 150;
-    const y = Math.random() * 300 - 150;
-
-    setNoPosition({ x, y });
+    function handleNoClick() {
+    setYesScale((prev) => Math.min(prev + 0.4, 20));
   }
 
   return (
@@ -16,29 +13,25 @@ function App() {
       {!accepted ? (
         <>
           <h1>May I be your Valentine?</h1>
-
           <div style={styles.buttonContainer}>
-            <button style={styles.yesButton} onClick={() => setAccepted(true)}>
+             <button
+              style={{
+                ...styles.yesButton,
+                transform: `scale(${yesScale})`,
+              }} onClick={() => setAccepted(true)}>
               Yes
             </button>
-
-            <button
-              style={{
-                ...styles.noButton,
-                transform: `translate(${noPosition.x}px, ${noPosition.y}px)`,
-              }}
-              onMouseEnter={moveNoButton}
-            >
+            <button style={styles.noButton} onClick={handleNoClick}>
               No
             </button>
           </div>
         </>
       ) : (
         <>
-          <h1>GOOD CHOICE ! (i left you no option)</h1>
+          <h1>GOOD CHOICE! (I left you no option)</h1>
           <img src="/rarityskull.jpg" alt="Valentine" style={styles.image} />
-          <h1>I love you so much my beatiful wife.<h1>
-             </h1>The Rarity skull panda also says you made the right choice!</h1>
+          <h1>I love you so much my beautiful wife.</h1>
+          <h1>The Rarity skull panda also says you made the right choice!</h1>
         </>
       )}
     </div>
@@ -47,26 +40,25 @@ function App() {
 
 export default App;
 
-const styles: Record<string, React.CSSProperties> = {
+
+const styles: { [key: string]: React.CSSProperties } = {
   container: {
-  width: "100vw",
-  height: "100vh",
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "center",
-  alignItems: "center",
-  textAlign: "center",
-  background: "linear-gradient(to bottom right, #ffdde1, #ee9ca7)",
-  fontFamily: "sans-serif",
-},
-
+    width: "100vw",
+    height: "100vh",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+    textAlign: "center",
+    background: "linear-gradient(to bottom right, #ffdde1, #ee9ca7)",
+    fontFamily: "sans-serif",
+  },
   buttonContainer: {
-  position: "relative",
-  width: "300px",
-  height: "150px",
-  marginTop: "30px",
-},
-
+    position: "relative",
+    width: "320px",
+    height: "160px",
+    marginTop: "30px",
+  },
   yesButton: {
     padding: "24px 50px",
     fontSize: "45px",
