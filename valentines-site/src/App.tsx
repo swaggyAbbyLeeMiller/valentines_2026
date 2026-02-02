@@ -28,7 +28,8 @@ function App() {
     <div style={styles.container}>
       {!accepted ? (
         <>
-          <h1>May I be your Valentine?</h1>
+          <h1>May I be your Valentine? please please please please please</h1>
+          <img src="/kneesBegging.png" alt="Valentine" style={styles.image} />
           {message && <p style={styles.tauntMessage}>{message}</p>}
           <div style={styles.buttonContainer}>
             <button
